@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pangasinan Art & Culture Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #e0f7fa, #f0f4f8);
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #00b3b3, #008080);
+    color: #fff;
+    text-align: center;
+    padding: 100px 20px 70px;
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: rgba(255,255,255,0.1);
+    top: -50%;
+    left: -50%;
+    transform: rotate(25deg);
+    pointer-events: none;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    animation: fadeSlideDown 1s ease forwards;
+}
+
+header h2 {
+    font-weight: 400;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    font-size: 1.3rem;
+    opacity: 0.9;
+}
+
+header p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    color: #d0f0f0;
+}
+
+@keyframes fadeSlideDown {
+    0% { transform: translateY(-50px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 60px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.artwork {
+    background: #f0f4f8;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 8px 8px 15px rgba(0,0,0,0.05), -8px -8px 15px rgba(255,255,255,0.7);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 1s ease, transform 1s ease;
+    cursor: pointer;
+    position: relative;
+    opacity: 0;           
+    transform: translateY(40px);
+}
+
+.artwork.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.artwork:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 15px 15px 30px rgba(0,0,0,0.12), -15px -15px 30px rgba(255,255,255,0.8);
+}
+
+.img-holder {
+    width: 100%;
+    height: 220px;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.img-holder img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.artwork:hover .img-holder img {
+    transform: scale(1.05);
+}
+
+.info {
+    padding: 20px;
+    transition: background 0.3s ease;
+}
+
+.info h3 {
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+    color: #007777;
+    font-weight: 600;
+}
+
+.info p {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: #e0f0f0;
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 50px;
+    border-top: 1px solid #d0d0d0;
+}
+
+@media (max-width: 768px) {
+    header h1 { font-size: 2rem; }
+    header p { font-size: 1rem; }
+    .img-holder { height: 250px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h2>BESEDEN 1-02 Group 2</h2>
+    <h1>🌊 Pangasinan Art & Culture</h1>
+    <p>Artworks inspired by Pangasinan's history, culture, and artists.</p>
+</header>
+
+<div class="gallery" id="gallery"></div>
+
+<script>
+const artworks = [
+    {
+        title: "Fernando Poe Jr. Tribute Art",
+        img: "fernandopoe.jpg",
+        desc: "This artwork honors FPJ, who became a national icon through his movies. People admire him for playing brave and kind-hearted characters. Even though he’s not from Pangasinan, his influence is strong here. Many locals grew up watching his films. It’s like he became part of everyone’s childhood."
+    },
+    {
+        title: "Victorio Edades Modernist Mural",
+        img: "Victorio_Edades.jpg",
+        desc: "Victorio Edades, a Dagupan-born artist, changed Philippine art forever. His style was bold and emotional. People didn’t appreciate it at first but eventually realized how creative he was. His mural reflects real struggles of ordinary people. He proved that art doesn’t have to be perfect to be meaningful."
+    },
+    {
+        title: "Carlos Bulosan Literary Portrait",
+        img: "Carlos_Bulosan.png",
+        desc: "This artwork celebrates Carlos Bulosan, a writer from Pangasinan. His stories talk about Filipino life in America. Students still read his works today. He used his talent to speak up for migrant workers. His art shows that writing can be just as powerful as paintings."
+    },
+    {
+        title: "St. John Cathedral",
+        img: "saint_john_cathedral.jpg",
+        desc: "This painting features the beautiful St. John Cathedral in Dagupan. The church is one of the province’s most iconic landmarks. People come here for worship and celebrations. Its Spanish-style design looks stunning in artwork. It’s a reminder of Pangasinan’s rich faith and history."
+    },
+    {
+        title: "Bolinao Skull",
+        img: "bolinawskull.jpg",
+        desc: "The Bolinao Skull is famous for its ancient gold dental decorations. It proves that early Pangasinense people enjoyed creative jewelry. The artwork shows how unique their burial practices were. Historians say it reflects status and tradition. It’s amazing how even skulls can tell stories."
+    },
+    {
+        title: "Pyramid of Asia",
+        img: "Pyramid of Asia.jpg",
+        desc: "This artwork showcases the Pyramid of Asia in Manaoag. It’s a pyramid-shaped wellness and meditation spot. The design feels mysterious and modern at the same time. Tourists love taking pictures here. It represents the province’s mix of culture and creativity."
+    },
+    {
+        title: "F. Sionil José Legacy Portrait",
+        img: "F. Sionil José Legacy Portrait.webp",
+        desc: "This portrait honors F. Sionil José, one of the Philippines’ greatest authors. He was born in Rosales, Pangasinan. His books focus on society, justice, and Filipino identity. Students study his works because they’re deep and honest. His art makes Pangasinan proud on a global scale."
+    },
+    {
+        title: "Battle of Malong Monument",
+        img: "Battle of Malong Monument.jpg",
+        desc: "The artwork shows the monument of Andres Malong’s 1660 rebellion. It marks an important moment in Pangasinan’s fight for freedom. People admire Malong for his bravery. Visiting the monument feels like stepping back in time. It’s one of the strongest symbols of resistance in the province."
+    },
+    {
+        title: "Princess Urduja Artwork",
+        img: "Princess Urduja Artwork.jpg",
+        desc: "Princess Urduja is the legendary warrior princess associated with Pangasinan. She’s known for bravery and leadership. Many artists portray her as powerful and elegant. Her story inspires girls to be strong and confident. Whether myth or real, her legacy lives on."
+    },
+    {
+        title: "Mermaid of San Juan River Statue",
+        img: "Mermaid of San Juan River Statue.jpg",
+        desc: "This statue represents a local folklore about a river mermaid. People say she watches over the river. Kids love hearing the story because it feels magical. The sculpture adds charm to the area. It reminds everyone how rich Pangasinan’s myths are."
+    },
+    {
+        title: "Hundred Islands Sculpture",
+        img: "Hundred Islands Sculpture.jpg",
+        desc: "This sculpture shows the beauty of the Hundred Islands. It captures the waves, rocks, and tiny islets. Tourists love taking pictures beside it. The artwork feels lively and fresh. It highlights one of Pangasinan’s most iconic spots."
+    },
+    {
+        title: "Dagupan Bangus Festival Artwork",
+        img: "Dagupan Bangus Festival Artwork.jpg",
+        desc: "This art piece celebrates the famous Bangus Festival. The colorful designs reflect the joyful vibe of Dagupan. People look forward to the parades and dances every year. The artwork shows how proud locals are of their bangus. It’s both fun and meaningful."
+    },
+    {
+        title: "Manaoag Church Devotional Art",
+        img: "Manaoag Church Devotional Art.jpg",
+        desc: "This artwork depicts the Our Lady of Manaoag Church. People from all over the country visit it. Many believe the church brings miracles. The artwork shows its calming and sacred energy. It’s one of Pangasinan’s most treasured places."
+    },
+    {
+        title: "Lingayen Capitol Building Painting",
+        img: "Lingayen Capitol Building Painting.jpg",
+        desc: "The Lingayen Capitol is one of the most beautiful government buildings in the Philippines. Artists love painting it because of its classic architecture. It stands as a symbol of leadership and community. The wide grounds make it perfect for events. It’s a proud landmark of Pangasinan."
+    },
+    {
+        title: "Umbrella Rocks Art (Agno)",
+        img: "The_Umbrella_Rock.jpg",
+        desc: "This artwork features the unique umbrella-shaped rocks in Agno. The rocks look like giant mushroom caps beside the sea. Artists enjoy capturing their natural beauty. Locals consider the place peaceful and refreshing. It’s one of Pangasinan’s hidden gems."
+    }
+];
+
+const gallery = document.getElementById("gallery");
+artworks.forEach(a => {
+    const art = document.createElement("div");
+    art.className = "artwork";
+    art.innerHTML = `
+        <div class="img-holder">
+            <img src="${a.img}" alt="${a.title}">
+        </div>
+        <div class="info">
+            <h3>${a.title}</h3>
+            <p>${a.desc}</p>
+        </div>
+    `;
+    gallery.appendChild(art);
+});
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.artwork').forEach(el => observer.observe(el));
+</script>
+
+<footer>
+    &copy; 2025 BESEDEN 1-02 Group 2.
+</footer>
+
+</body>
+</html>
